@@ -1,0 +1,16 @@
+@model Sale
+@{ ViewData["Title"] = "Receipt"; }
+<div class="receipt card mx-auto p-4">
+ <div class="text-center"><h2 class="fw-bold">SwiftPOS</h2><p class="text-muted mb-1">Sales receipt</p><div>@Model.ReceiptNumber</div><small>@Model.SoldAt.ToLocalTime().ToString("f")</small></div>
+ <hr/>
+ <table class="table table-sm"><thead><tr><th>Item</th><th class="text-end">Qty</th><th class="text-end">Amount</th></tr></thead><tbody>
+ @foreach (var item in Model.Items) { <tr><td>@item.ProductName<br/><small class="text-muted">@item.SKU</small></td><td class="text-end">@item.Quantity</td><td class="text-end">@item.LineTotal.ToString("C")</td></tr> }
+ </tbody></table>
+ <div class="d-flex justify-content-between"><span>Subtotal</span><span>@Model.Subtotal.ToString("C")</span></div>
+ <div class="d-flex justify-content-between"><span>Tax</span><span>@Model.Tax.ToString("C")</span></div>
+ <div class="d-flex justify-content-between fs-5 fw-bold"><span>Total</span><span>@Model.Total.ToString("C")</span></div>
+ <hr/><div class="d-flex justify-content-between"><span>Cash</span><span>@Model.CashReceived.ToString("C")</span></div>
+ <div class="d-flex justify-content-between"><span>Change</span><span>@Model.ChangeDue.ToString("C")</span></div>
+ <p class="text-center mt-4 mb-0">Thank you for shopping!</p>
+</div>
+<div class="text-center mt-3 no-print"><button class="btn btn-primary" onclick="window.print()">Print receipt</button> <a class="btn btn-outline-secondary" asp-action="Index">New sale</a></div>

@@ -1,0 +1,13 @@
+body { background: #f5f7fb; color: #202938; }
+.navbar-brand { letter-spacing: .3px; }
+.stat-card, .card { border: 1px solid #e6eaf0; border-radius: 14px; box-shadow: 0 3px 12px rgba(20,35,60,.04); }
+.stat-card { background: #fff; padding: 1.25rem; height: 100%; }
+.card-header { border-bottom: 1px solid #edf0f4; padding: 1rem 1.1rem; border-radius: 14px 14px 0 0 !important; }
+.table th { color: #657184; font-size: .85rem; font-weight: 600; }
+.table td, .table th { padding: .85rem 1rem; }
+.product-button { background: #fff; border: 1px solid #e2e7ef; border-radius: 12px; padding: 1rem; min-height: 112px; transition: .15s ease; }
+.product-button:hover { border-color: #0d6efd; box-shadow: 0 4px 14px rgba(13,110,253,.1); transform: translateY(-1px); }
+.sticky-cart { position: sticky; top: 1rem; }
+.form-card { max-width: 720px; }
+.receipt { max-width: 520px; }
+@media print { body { background: #fff; } nav, footer, .no-print { display: none !important; } main.container { width: 100%; max-width: 100%; padding: 0 !important; } .receipt { border: 0; box-shadow: none; } }

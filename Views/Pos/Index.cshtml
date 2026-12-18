@@ -1,0 +1,41 @@
+@model IEnumerable<Product>
+@using System.Text.Json
+@{ ViewData["Title"] = "New Sale"; }
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h1 class="h3 mb-1">Point of Sale</h1><p class="text-muted mb-0">Select products to add them to the cart.</p></div><span class="badge text-bg-success">Register ready</span></div>
+<div class="row g-4">
+ <div class="col-lg-7">
+  <input id="productSearch" class="form-control mb-3" placeholder="Search product or scan/type SKU..." />
+  <div class="row g-3" id="productGrid">
+  @foreach (var p in Model) {
+   <div class="col-sm-6 col-xl-4 product-tile" data-search="@($"{p.Name} {p.SKU} {p.Category}".ToLowerInvariant())">
+    <button type="button" class="product-button w-100 text-start" onclick="addToCart(@p.Id)">
+     <span class="d-block fw-semibold">@p.Name</span><small class="text-muted">@p.SKU · @p.Category</small>
+     <span class="d-flex justify-content-between mt-2"><strong>@p.Price.ToString("C")</strong><small class="@(p.StockQuantity <= p.LowStockThreshold ? "text-danger" : "text-muted")">@p.StockQuantity in stock</small></span>
+    </button>
+   </div>
+  }
+  </div>
+ </div>
+ <div class="col-lg-5">
+  <div class="card sticky-cart"><div class="card-header bg-white d-flex justify-content-between"><strong>Current order</strong><button class="btn btn-sm btn-link text-danger" onclick="clearCart()">Clear</button></div>
+   <div class="card-body">
+    <div id="cartEmpty" class="text-muted text-center py-4">Your cart is empty.</div>
+    <div class="table-responsive"><table class="table table-sm align-middle"><tbody id="cartRows"></tbody></table></div>
+    <hr/><div class="d-flex justify-content-between"><span>Subtotal</span><strong id="subtotal">RM 0.00</strong></div>
+    <div class="d-flex justify-content-between mb-3"><span>Total</span><strong class="fs-4" id="total">RM 0.00</strong></div>
+    <label class="form-label" for="cashReceived">Cash received (RM)</label><input type="number" min="0" step="0.01" id="cashReceived" class="form-control mb-2" placeholder="0.00" />
+    <div class="d-flex justify-content-between mb-3"><span>Change due</span><strong id="changeDue">RM 0.00</strong></div>
+    <button id="checkoutButton" class="btn btn-success w-100 btn-lg" onclick="checkout()" disabled>Complete sale</button>
+    <div id="checkoutMessage" class="small mt-2" role="status"></div>
+   </div>
+  </div>
+ </div>
+</div>
+@section Scripts {
+<script>
+const products = @Html.Raw(JsonSerializer.Serialize(Model.Select(p => new { id=p.Id, name=p.Name, sku=p.SKU, price=p.Price, stock=p.StockQuantity })));
+const antiForgeryToken = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+</script>
+<form id="tokenForm" class="d-none">@Html.AntiForgeryToken()</form>
+<script src="~/js/pos.js"></script>
+}
